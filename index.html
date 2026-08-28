@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Simulador académico de llenado de contenedores ISO para comercio internacional. Calcula factor volumétrico, payload y proyección de estiba.">
+    <title>SmartStuffing Pro · Simulador de Llenado de Contenedores</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%230F4C81'%3E%3Cpath d='M2 7h20v10H2z'/%3E%3C/svg%3E">
+</head>
+<body>
+
+    <header class="app-header">
+        <div class="logo-area">
+            <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="7" width="20" height="11" rx="1"/>
+                <line x1="6" y1="7" x2="6" y2="18"/>
+                <line x1="10" y1="7" x2="10" y2="18"/>
+                <line x1="14" y1="7" x2="14" y2="18"/>
+                <line x1="18" y1="7" x2="18" y2="18"/>
+            </svg>
+            <div class="logo-text">
+                <h1>SmartStuffing <span class="logo-pro">Pro</span></h1>
+                <span class="logo-tagline">Simulador de llenado de contenedores</span>
+            </div>
+        </div>
+        <div class="theme-switch-wrapper">
+            <span aria-hidden="true">Claro</span>
+            <label class="theme-switch" for="checkbox">
+                <input type="checkbox" id="checkbox" aria-label="Activar modo oscuro" />
+                <div class="slider"></div>
+            </label>
+            <span aria-hidden="true">Oscuro</span>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <aside class="panel" aria-label="Parámetros de simulación">
+            <div class="panel-header"><span class="step-badge">1</span> Parámetros del Equipo</div>
+
+            <div class="form-group">
+                <label for="containerType">Tipo de Contenedor ISO</label>
+                <select id="containerType">
+                    <option value="20STD">20' Dry Standard (33.2 m³ / 28.2 t)</option>
+                    <option value="40STD">40' Dry Standard (67.7 m³ / 28.8 t)</option>
+                    <option value="40HC">40' High Cube (76.4 m³ / 28.6 t)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="palletType">Unidad de Manejo (Handling Unit)</label>
+                <select id="palletType">
+                    <option value="none">Carga Suelta (Floor Loaded)</option>
+                    <option value="euro">Europallet (120 × 80 cm)</option>
+                    <option value="american">Pallet Americano (120 × 100 cm)</option>
+                </select>
+            </div>
+
+            <div class="panel-header panel-header-spaced"><span class="step-badge">2</span> Master Carton / SKU</div>
+
+            <div class="form-group">
+                <label for="boxL">Dimensiones Externas (cm) — L × A × H</label>
+                <div class="input-grid">
+                    <input type="number" id="boxL" placeholder="Largo" value="60" min="1" title="Largo (cm)">
+                    <input type="number" id="boxW" placeholder="Ancho" value="40" min="1" title="Ancho (cm)">
+                    <input type="number" id="boxH" placeholder="Alto" value="40" min="1" title="Alto (cm)">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="boxWeight">Peso Bruto Unitario (kg)</label>
+                <input type="number" id="boxWeight" value="15" min="0.01" step="0.01">
+            </div>
+
+            <div class="form-group">
+                <label for="boxQty">Cantidad a Exportar</label>
+                <input type="number" id="boxQty" value="350" min="1" step="1">
+            </div>
+
+            <button id="btnSimulate" class="btn btn-primary">Ejecutar Simulación</button>
+            <button id="btnReset" class="btn btn-secondary">Limpiar Escenario</button>
+        </aside>
+
+        <section class="panel" id="mainView" aria-label="Resultados de la simulación">
+            <div class="panel-header"><span class="step-badge">3</span> Telemetría Operativa</div>
+
+            <div id="smartConsole" class="smart-console" role="status">
+                Esperando ingreso de datos. Configure los parámetros y ejecute la simulación.
+            </div>
+
+            <div class="metrics-grid">
+                <div class="kpi-card">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 100 100" aria-hidden="true">
+                            <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" />
+                            <path id="gaugeVol" class="gauge-val" d="M 10 50 A 40 40 0 0 1 90 50" />
+                        </svg>
+                        <div class="kpi-value-text" id="kpiVolText">0%</div>
+                    </div>
+                    <div class="kpi-label">Factor Volumétrico</div>
+                </div>
+
+                <div class="kpi-card">
+                    <div class="gauge-container">
+                        <svg class="gauge-svg" viewBox="0 0 100 100" aria-hidden="true">
+                            <path class="gauge-bg" d="M 10 50 A 40 40 0 0 1 90 50" />
+                            <path id="gaugeWeight" class="gauge-val" d="M 10 50 A 40 40 0 0 1 90 50" />
+                        </svg>
+                        <div class="kpi-value-text" id="kpiWeightText">0%</div>
+                    </div>
+                    <div class="kpi-label">Payload (Peso Útil)</div>
+                </div>
+
+                <div class="kpi-card kpi-units">
+                    <div class="units-big" id="kpiUnits">0<span class="units-total">/0</span></div>
+                    <div class="units-sub" id="kpiFormat">Cajas Sueltas</div>
+                    <div class="kpi-label kpi-label-spaced">Consolidación</div>
+                </div>
+            </div>
+
+            <div class="panel-header"><span class="step-badge">4</span> Proyección de Estiba (Top-Down 2D)</div>
+            <div class="canvas-wrapper">
+                <canvas id="cargoCanvas" width="850" height="300"></canvas>
+            </div>
+            <div class="legend">
+                <div class="legend-item"><div class="dot dot-cargo"></div> Mercancía</div>
+                <div class="legend-item"><div class="dot dot-residual"></div> Espacio Residual</div>
+                <div class="legend-item"><div class="dot dot-doors"></div> Acceso (Puertas)</div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Proyecto académico de comercio internacional · Simulación referencial, no reemplaza un plan de estiba certificado.</p>
+        <p><a href="https://github.com/DsscX-ui/container-loading-mvp" rel="noopener">Código fuente en GitHub</a> · Licencia MIT</p>
+    </footer>
+
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
