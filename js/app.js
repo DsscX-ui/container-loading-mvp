@@ -275,18 +275,18 @@ function setSmartMessage(msg, type = 'info') {
 function generateSmartAnalysis(vPct, wPct, loaded, demanded, contName) {
     if (loaded < demanded) {
         const reason = wPct >= 99 ? 'exceso de peso (Payload)' : 'limitación volumétrica';
-        setSmartMessage(`<strong>⚠️ Capacidad Insuficiente:</strong> Solo se acomodaron ${loaded} unidades debido a ${reason}. Se requiere un equipo adicional o evaluar un ${contName === "20' Dry" ? "40' Dry" : "High Cube"}.`, 'err');
+        setSmartMessage(`<strong>⚠️ Capacidad Insuficiente:</strong>&nbsp;Solo se acomodaron ${loaded} unidades debido a ${reason}. Se requiere un equipo adicional o evaluar un ${contName === "20' Dry" ? "40' Dry" : "High Cube"}.`, 'err');
         return;
     }
 
     if (wPct >= 95 && vPct < 70) {
-        setSmartMessage(`<strong>⚖️ Carga Densa (Deadweight):</strong> Límite de Payload alcanzado (${wPct.toFixed(1)}%). Existe un alto volumen vacío, pero ingresar más carga excedería las normas de tránsito.`, 'warn');
+        setSmartMessage(`<strong>⚖️ Carga Densa (Deadweight):</strong>&nbsp;Límite de Payload alcanzado (${wPct.toFixed(1)}%). Existe un alto volumen vacío, pero ingresar más carga excedería las normas de tránsito.`, 'warn');
     } else if (vPct >= 90 && wPct < 60) {
-        setSmartMessage('<strong>📦 Carga Voluminosa:</strong> Excelente aprovechamiento del factor de estiba sin comprometer la capacidad de peso del chasis.', 'ok');
+        setSmartMessage('<strong>📦 Carga Voluminosa:</strong>&nbsp;Excelente aprovechamiento del factor de estiba sin comprometer la capacidad de peso del chasis.', 'ok');
     } else if (vPct > 85 && wPct > 85) {
-        setSmartMessage('<strong>⭐ Estiba Óptima:</strong> Balance perfecto entre volumen y peso. Alta rentabilidad del flete.', 'ok');
+        setSmartMessage('<strong>⭐ Estiba Óptima:</strong>&nbsp;Balance perfecto entre volumen y peso. Alta rentabilidad del flete.', 'ok');
     } else {
-        setSmartMessage(`<strong>ℹ️ Plan Viable:</strong> Escenario simulado con éxito. Queda margen operativo seguro (Espacio: ${(100 - vPct).toFixed(1)}%, Peso: ${(100 - wPct).toFixed(1)}%).`, 'info');
+        setSmartMessage(`<strong>ℹ️ Plan Viable:</strong>&nbsp;Escenario simulado con éxito. Queda margen operativo seguro (Espacio: ${(100 - vPct).toFixed(1)}%, Peso: ${(100 - wPct).toFixed(1)}%).`, 'info');
     }
 }
 
