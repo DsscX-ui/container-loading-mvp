@@ -1,0 +1,16 @@
+{
+  "name": "container-loading-mvp",
+  "terminals": [
+    {
+      "name": "static-server",
+      "command": "python3 -m http.server 8080",
+      "description": "Serves the SmartStuffing Pro static app. Open http://localhost:8080/smartstuffing_pro.html"
+    }
+  ],
+  "ports": [
+    {
+      "name": "web",
+      "port": 8080
+    }
+  ]
+}
